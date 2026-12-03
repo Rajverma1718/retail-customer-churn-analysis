@@ -8,7 +8,7 @@ Identify customers who became inactive, understand which customer groups are mos
 
 ## Churn definition
 
-This project derives churn from transaction behavior because the source data does not contain a churn label. A customer is classified as **churned** when their last purchase is more than 90 days before the dataset's latest transaction date. The threshold is documented and can be changed in `analysis.py`.
+This project derives churn from transaction behavior because the source data does not contain a churn label. A customer is classified as **churned** when their last purchase is more than 90 days before the latest transaction date remaining after cleaning. A customer at exactly 90 days is classified as active. The threshold can be changed using `CHURN_DAYS` in `analysis.py`.
 
 ## Tools
 
@@ -29,6 +29,8 @@ Python, Pandas, NumPy, Matplotlib, SQL, Excel-compatible CSV outputs
 pip install -r requirements.txt
 python analysis.py
 ```
+
+The script reads `data/raw/Online Retail.xlsx` using the dependencies in `requirements.txt`. It writes the CSV summaries below to `outputs/`; charts are generated when Matplotlib is available. Country summaries include only countries with at least 20 customers.
 
 ## Outputs
 
